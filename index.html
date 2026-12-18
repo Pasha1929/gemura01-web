@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perayaan HUT RI — GEMURA (Generasi Muda RT 01)</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Konfigurasi Palet Warna dari Logo GEMURA -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            gemura: {
+              purple: '#52147E',
+              dark: '#380B59',
+              gold: '#C8A138',
+              green: '#0E6B38',
+              red: '#D32F2F',
+              bg: '#FAF9FC',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Matikan smooth scroll bawaan browser agar tidak bentrok dengan animasi JS requestAnimationFrame */
+    html {
+      scroll-behavior: auto;
+    }
+
+    /* Pita aksen merah-putih tipis */
+    .ribbon-merah-putih {
+      background: linear-gradient(90deg, #D32F2F 0%, #D32F2F 50%, #FFFFFF 50%, #FFFFFF 100%);
+    }
+
+    /* Animasi reveal saat digulir (fade-up) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Indikator aktif scroll-spy pada link navbar desktop */
+    .nav-link {
+      position: relative;
+      padding-bottom: 4px;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      border-radius: 9999px;
+      background-color: #C8A138;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-link.active {
+      color: #52147E;
+      font-weight: 700;
+    }
+    .nav-link.active::after {
+      transform: scaleX(1);
+    }
+    /* Grid asimetris abstrak (Bento Grid) dengan garis pembatas tegas */
+    .bento-frame {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: 130px;
+      gap: 4px;
+      background-color: #380B59;
+    }
+    @media (max-width: 768px) {
+      .bento-frame {
+        grid-template-columns: repeat(6, 1fr);
+        grid-auto-rows: 110px;
+      }
+    }
+    .bento-cell-1 { grid-column: span 5; grid-row: span 3; }
+    .bento-cell-2 { grid-column: span 4; grid-row: span 2; }
+    .bento-cell-3 { grid-column: span 3; grid-row: span 2; }
+    .bento-cell-4 { grid-column: span 3; grid-row: span 1; }
+    .bento-cell-5 { grid-column: span 4; grid-row: span 1; }
+    .bento-cell-6 { grid-column: span 7; grid-row: span 2; }
+    .bento-cell-7 { grid-column: span 5; grid-row: span 2; }
+
+    @media (max-width: 768px) {
+      .bento-cell-1 { grid-column: span 6; grid-row: span 2; }
+      .bento-cell-2 { grid-column: span 3; grid-row: span 2; }
+      .bento-cell-3 { grid-column: span 3; grid-row: span 2; }
+      .bento-cell-4 { grid-column: span 2; grid-row: span 1; }
+      .bento-cell-5 { grid-column: span 4; grid-row: span 1; }
+      .bento-cell-6 { grid-column: span 6; grid-row: span 2; }
+      .bento-cell-7 { display: none; }
+    }
+
+    /* Animasi halus untuk modal */
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-panel {
+      animation: modalIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="bg-gemura-bg text-slate-800 font-sans antialiased selection:bg-gemura-purple selection:text-white">
+
+  <!-- GARIS AKSEN MERAH-PUTIH PALING ATAS -->
+  <div class="h-1 w-full bg-gradient-to-r from-gemura-red via-gemura-red to-white border-b border-slate-200/60"></div>
+
+  <!-- HEADER & NAVIGASI STICKY -->
+  <header id="main-header" class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-gemura-purple/10 transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo Emblem GEMURA -->
+        <a href="#beranda" class="flex items-center gap-3 group">
+          <img src="images/logo.jpg" alt="Logo GEMURA" class="w-11 h-11 rounded-full object-cover border-2 border-gemura-gold">
+          <div>
+            <span class="block text-lg font-extrabold tracking-tight text-gemura-purple leading-none group-hover:text-gemura-dark transition-colors">GEMURA</span>
+            <span class="block text-[11px] font-bold text-gemura-green tracking-wider uppercase mt-1">Generasi Muda RT 01</span>
+          </div>
+        </a>
+
+        <!-- Navigasi Desktop -->
+        <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-8">
+          <a href="#beranda" class="nav-link active text-sm font-medium text-slate-600 hover:text-gemura-purple transition-colors">Beranda</a>
+          <a href="#tentang" class="nav-link text-sm font-medium text-slate-600 hover:text-gemura-purple transition-colors">Tentang</a>
+          <a href="#lomba" class="nav-link text-sm font-medium text-slate-600 hover:text-gemura-purple transition-colors">Daftar Lomba</a>
+          <a href="#galeri" class="nav-link text-sm font-medium text-slate-600 hover:text-gemura-purple transition-colors">Galeri</a>
+          <a href="#kontak" class="px-5 py-2.5 rounded-lg bg-gemura-purple text-white text-sm font-semibold hover:bg-gemura-dark transition-all shadow-sm border-b-2 border-gemura-gold">Kontak</a>
+        </nav>
+
+        <!-- Tombol Menu Mobile -->
+        <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false" class="md:hidden p-2.5 rounded-lg text-gemura-purple hover:bg-gemura-purple/5 focus:outline-none">
+          <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Dropdown Mobile -->
+    <nav id="mobile-menu" aria-label="Navigasi Mobile" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-6 shadow-lg">
+      <div class="flex flex-col space-y-1">
+        <a href="#beranda" class="mobile-link px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-gemura-purple/5 hover:text-gemura-purple">Beranda</a>
+        <a href="#tentang" class="mobile-link px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-gemura-purple/5 hover:text-gemura-purple">Tentang</a>
+        <a href="#lomba" class="mobile-link px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-gemura-purple/5 hover:text-gemura-purple">Daftar Lomba</a>
+        <a href="#galeri" class="mobile-link px-4 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-gemura-purple/5 hover:text-gemura-purple">Galeri</a>
+        <a href="#kontak" class="mobile-link mt-2 px-4 py-3 rounded-lg text-base font-semibold text-center bg-gemura-purple text-white hover:bg-gemura-dark">Kontak</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main>
+
+    <!-- 1. HERO SECTION -->
+    <section id="beranda" class="relative overflow-hidden bg-gemura-dark text-white py-24 sm:py-32">
+      <!-- Latar belakang gradien ungu logo & aksen geometris -->
+      <div class="absolute inset-0 bg-gradient-to-br from-gemura-purple via-gemura-dark to-[#220636]"></div>
+      <!-- Aksen lingkaran emas tipis -->
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full border-[2px] border-gemura-gold/25"></div>
+      <div class="absolute -bottom-32 -left-20 w-80 h-80 rounded-full border-[2px] border-gemura-green/30"></div>
+      <!-- Pita merah putih diagonal halus di pojok kanan bawah -->
+      <div class="hidden sm:block absolute bottom-0 right-0 w-64 h-3 bg-gemura-red"></div>
+      <div class="hidden sm:block absolute bottom-3 right-0 w-48 h-2 bg-white"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <!-- Badge Merah-Putih + Bintang Emas -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-gemura-gold/40 text-xs sm:text-sm font-semibold tracking-wider uppercase mb-8">
+          <span class="w-4 h-2.5 rounded-sm overflow-hidden flex flex-col ring-1 ring-white/40">
+            <span class="h-1/2 bg-gemura-red"></span>
+            <span class="h-1/2 bg-white"></span>
+          </span>
+          <span class="text-gemura-gold">★</span>
+          <span>Perayaan HUT RI</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight max-w-4xl mx-auto">
+          Semangat HUT RI bersama <span class="text-gemura-gold">GEMURA</span>
+        </h1>
+
+        <p class="mt-5 text-base sm:text-xl text-purple-100/90 max-w-xl mx-auto font-normal">
+          Generasi Muda RT 01 &mdash; Kebersamaan, Sportivitas, dan Tradisi.
+        </p>
+
+        <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#lomba" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gemura-red text-white font-semibold text-base hover:bg-red-700 transition-all shadow-lg border border-white/20">
+            Lihat Lomba
+          </a>
+          <a href="#galeri" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/10 backdrop-blur-sm border border-gemura-gold/60 text-white font-semibold text-base hover:bg-white/20 transition-all">
+            Galeri Dokumentasi
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TENTANG (RINGKAS & VISUAL) -->
+    <section id="tentang" class="py-16 sm:py-24 bg-white border-b border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <span class="inline-block text-xs font-bold tracking-widest text-gemura-green uppercase mb-2">Profil Singkat</span>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
+              Tentang <span class="text-gemura-purple">GEMURA</span>
+            </h2>
+          </div>
+          <p class="text-slate-600 max-w-md text-sm sm:text-base">
+            Wadah kreativitas dan gotong royong pemuda RT 01 dalam memeriahkan peringatan HUT RI.
+          </p>
+        </div>
+
+        <!-- 3 Kartu Highlight Angka -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div class="p-8 rounded-2xl bg-gemura-bg border border-gemura-purple/15 flex items-center gap-5">
+            <div class="w-14 h-14 rounded-xl bg-gemura-purple text-white flex items-center justify-center text-2xl font-extrabold shrink-0">
+              05
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">Lomba Pilihan</h3>
+              <p class="text-sm text-slate-500">Tradisional &amp; penuh keseruan</p>
+            </div>
+          </div>
+
+          <div class="p-8 rounded-2xl bg-gemura-bg border border-gemura-gold/30 flex items-center gap-5">
+            <div class="w-14 h-14 rounded-xl bg-gemura-gold text-white flex items-center justify-center text-2xl font-extrabold shrink-0">
+              RT<br> 01
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">Satu Lingkungan</h3>
+              <p class="text-sm text-slate-500">Anak, remaja &amp; warga dewasa</p>
+            </div>
+          </div>
+
+          <div class="p-8 rounded-2xl bg-gemura-bg border border-gemura-green/25 flex items-center gap-5">
+            <div class="w-14 h-14 rounded-xl bg-gemura-green text-white flex items-center justify-center shrink-0">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">Gotong Royong</h3>
+              <p class="text-sm text-slate-500">Diselenggarakan oleh pemuda</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DAFTAR LOMBA (5 KARTU BERGAMBAR + HOVER "Detail →" + MODAL FOTO) -->
+    <section id="lomba" class="py-20 sm:py-28 bg-gemura-bg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="inline-block text-xs font-bold tracking-widest text-gemura-red uppercase mb-2">Rangkaian Acara</span>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">Daftar Lomba</h2>
+          </div>
+          <p class="text-sm text-slate-500">Klik kartu untuk melihat lebih banyak dokumentasi foto.</p>
+        </div>
+
+        <!-- Container Kartu Lomba (dirender lewat JS agar mudah diedit daftar & URL fotonya) -->
+        <div id="lomba-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+      </div>
+    </section>
+
+    <!-- 4. GALERI DOKUMENTASI (1 FRAME BESAR BENTO GRID ASIMETRIS + HOVER "Detail →") -->
+    <section id="galeri" class="py-20 sm:py-28 bg-white border-t border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="inline-block text-xs font-bold tracking-widest text-gemura-purple uppercase mb-2">Dokumentasi</span>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">Galeri Dokumentasi</h2>
+          </div>
+          <p class="text-sm text-slate-500">Arahkan kursor &amp; klik frame untuk membuka seluruh klasifikasi foto.</p>
+        </div>
+
+        <!-- Satu Frame Besar Abstrak / Bento Asymmetric Grid -->
+        <div
+          id="galeri-bento-trigger"
+          role="button"
+          tabindex="0"
+          aria-label="Buka seluruh dokumentasi galeri"
+          class="group relative rounded-2xl overflow-hidden border-[3px] border-gemura-purple shadow-xl cursor-pointer focus:outline-none focus:ring-4 focus:ring-gemura-gold/50"
+        >
+          <!-- Aksen pita emas-merah-putih tipis di bagian atas frame -->
+          <div class="h-1.5 w-full bg-gradient-to-r from-gemura-red via-white to-gemura-gold"></div>
+
+          <!-- Grid Asimetris dengan garis pembatas ungu gelap -->
+          <div class="bento-frame">
+            <div class="bento-cell-1 overflow-hidden">
+              <!-- GANTI URL FOTO BENTO 1 DI SINI -->
+              <img src="images/upacara/upacara-2.jpeg" alt="Dokumentasi kegiatan HUT RI" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            </div>
+            <div class="bento-cell-2 overflow-hidden">
+              <!-- GANTI URL FOTO BENTO 2 DI SINI -->
+              <img src="images/panitia/panitia-1.jpeg" alt="Keseruan lomba warga" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            </div>
+            <div class="bento-cell-3 overflow-hidden">
+              <!-- GANTI URL FOTO BENTO 3 DI SINI -->
+              <img src="images/panitia/panitia-3.jpg" alt="Momen lomba anak-anak" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            </div>
+            <div class="bento-cell-4 overflow-hidden">
+              <!-- GANTI URL FOTO BENTO 4 DI SINI -->
+              <img src="images/panitia/panitia-6.jpg" alt="Sorak penonton warga" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            </div>
+            <div class="bento-cell-5 overflow-hidden">
+              <!-- GANTI URL FOTO BENTO 5 DI SINI -->
+              <img src="images/upacara/upacara-3.jpeg" alt="Kebersamaan pemuda RT 01" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            </div>
+            <div class="bento-cell-6 overflow-hidden">
+              <!-- GANTI URL FOTO BENTO 6 DI SINI -->
+              <img src="images/panitia/panitia-2.jpeg" alt="Foto bersama seluruh warga" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            </div>
+            <div class="bento-cell-7 overflow-hidden">
+              <!-- GANTI URL FOTO BENTO 7 DI SINI -->
+              <img src="images/upacara/upacara-1.jpeg" alt="Penyerahan hadiah lomba" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            </div>
+          </div>
+
+          <!-- Overlay Hover: Detail → -->
+          <div class="absolute inset-0 bg-gemura-dark/70 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-all duration-300 flex flex-col items-center justify-center text-white">
+            <span class="px-7 py-3.5 rounded-full bg-white text-gemura-purple font-bold text-lg tracking-wide shadow-xl border-2 border-gemura-gold transform translate-y-3 group-hover:translate-y-0 transition-transform duration-300">
+              Detail &rarr;
+            </span>
+            <span class="mt-3 text-xs font-medium text-purple-100 tracking-wider uppercase">Lihat Semua Klasifikasi Dokumentasi</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 5. FOOTER / KONTAK -->
+  <footer id="kontak" class="bg-gemura-dark text-purple-100 border-t-4 border-gemura-gold">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-3 mb-4">
+            <img src="images/logo.jpg" alt="Logo GEMURA" class="w-11 h-11 rounded-full object-cover border-2 border-gemura-gold">
+            <div>
+              <span class="block text-lg font-extrabold text-white leading-none">GEMURA</span>
+              <span class="block text-[11px] font-semibold text-gemura-gold tracking-wider uppercase mt-1">Generasi Muda RT 01</span>
+            </div>
+          </div>
+          <p class="text-sm text-purple-200/80 max-w-sm leading-relaxed">
+            Penyelenggara perayaan HUT RI di lingkungan RT 01 dengan semangat kebersamaan dan sportivitas.
+          </p>
+        </div>
+
+        <div class="md:col-span-3">
+          <h3 class="text-xs font-bold text-gemura-gold uppercase tracking-widest mb-4">Navigasi</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#beranda" class="hover:text-white transition-colors">Beranda</a></li>
+            <li><a href="#tentang" class="hover:text-white transition-colors">Tentang</a></li>
+            <li><a href="#lomba" class="hover:text-white transition-colors">Daftar Lomba</a></li>
+            <li><a href="#galeri" class="hover:text-white transition-colors">Galeri</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4">
+          <h3 class="text-xs font-bold text-gemura-gold uppercase tracking-widest mb-4">Kontak</h3>
+          <address class="not-italic space-y-2 text-sm text-purple-200/80">
+            <p>Sekretariat GEMURA, Lingkungan RT 01</p>
+            <p>Email: <a href="mailto:official.gemura01@gmail.com" class="hover:text-white transition-colors">official.gemura01@gmail.com</a></p>
+            <p>Instagram: <a href="https://www.instagram.com/gemura01/" target="_blank" class="hover:text-white transition-colors">@gemura01</a></p>
+          </address>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-purple-200/60">
+        <p>&copy; GEMURA — Generasi Muda RT 01. Perayaan HUT RI.</p>
+        <div class="flex items-center gap-2">
+          <span class="w-4 h-2.5 rounded-sm overflow-hidden flex flex-col">
+            <span class="h-1/2 bg-gemura-red"></span>
+            <span class="h-1/2 bg-white"></span>
+          </span>
+          <span>Merah Putih di Hati</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: DETAIL FOTO PER LOMBA -->
+  <div id="lomba-modal" role="dialog" aria-modal="true" aria-labelledby="lomba-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+    <div class="modal-panel bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden shadow-2xl flex flex-col">
+      <!-- Header Modal -->
+      <div class="px-6 py-4 bg-gemura-purple text-white flex items-center justify-between border-b-2 border-gemura-gold">
+        <div>
+          <span id="lomba-modal-badge" class="inline-block text-[11px] font-bold uppercase tracking-wider text-gemura-gold mb-1"></span>
+          <h3 id="lomba-modal-title" class="text-xl font-bold leading-tight"></h3>
+        </div>
+        <button id="lomba-modal-close" type="button" aria-label="Tutup modal lomba" class="p-2 rounded-full hover:bg-white/15 transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Grid Foto Terkait Lomba -->
+      <div class="p-6 overflow-y-auto bg-gemura-bg">
+        <div id="lomba-modal-gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: FULL GALERI KLASIFIKASI (DARI BENTO FRAME) -->
+  <div id="galeri-modal" role="dialog" aria-modal="true" aria-labelledby="galeri-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
+    <div class="modal-panel bg-white rounded-2xl max-w-6xl w-full max-h-[92vh] overflow-hidden shadow-2xl flex flex-col">
+      <!-- Header Modal -->
+      <div class="px-6 py-4 bg-gemura-dark text-white flex items-center justify-between border-b-2 border-gemura-gold">
+        <div>
+          <span class="block text-[11px] font-bold uppercase tracking-widest text-gemura-gold">Dokumentasi HUT RI &bull; GEMURA</span>
+          <h3 id="galeri-modal-title" class="text-xl font-bold">Galeri Klasifikasi Foto</h3>
+        </div>
+        <button id="galeri-modal-close" type="button" aria-label="Tutup galeri" class="p-2 rounded-full hover:bg-white/15 transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Tab Filter Kategori -->
+      <div class="px-6 py-3 bg-white border-b border-slate-200 flex items-center gap-2 overflow-x-auto">
+        <button type="button" data-filter="Semua" class="filter-tab px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap bg-gemura-purple text-white transition-colors">Semua</button>
+        <button type="button" data-filter="Upacara" class="filter-tab px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">Upacara</button>
+        <button type="button" data-filter="Panitia" class="filter-tab px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">Panitia</button>
+      </div>
+
+      <!-- Grid Foto Klasifikasi -->
+      <div class="p-6 overflow-y-auto bg-gemura-bg">
+        <div id="galeri-modal-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX ZOOM FOTO -->
+  <div id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Zoom foto" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/95 p-4">
+    <button id="lightbox-close" type="button" aria-label="Tutup zoom foto" class="absolute top-5 right-5 p-2.5 rounded-full bg-white/10 text-white hover:bg-white/25 transition-colors">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+    <div class="max-w-4xl w-full flex flex-col items-center">
+      <img id="lightbox-img" src="" alt="" class="max-h-[80vh] w-auto rounded-xl shadow-2xl object-contain border border-white/15">
+     </div>
+  </div>
+
+  <!-- JAVASCRIPT INTERAKTIF -->
+  <script>
+    (function () {
+      /* =====================================================================
+         DATA LOMBA (MUDAH DIEDIT: GANTI URL `cover` & `photos` KE FOTO LOKAL)
+         Contoh foto lokal: "images/paku-botol-1.jpg"
+         ===================================================================== */
+      const dataLomba = [
+        {
+          id: 'paku-botol',
+          title: 'Masukin Paku ke Dalam Botol',
+          badge: 'Individu',
+          badgeColor: 'bg-gemura-green/10 text-gemura-green',
+          cover: 'images/paku/paku-1.jpg',
+          photos: [
+            { url: 'images/paku/paku-1.jpg'},
+            { url: 'images/paku/paku-2.jpg'},
+            { url: 'images/paku/paku-3.jpg'}
+        ]
+        },
+        {
+          id: 'sedotan-plastik',
+          title: 'Panjang-panjangan Sedotan Plastik',
+          badge: 'Kreativitas',
+          badgeColor: 'bg-gemura-purple/10 text-gemura-purple',
+          cover: 'images/sedotan/sedotan-1.jpg',
+          photos: [
+            { url: 'images/sedotan/sedotan-1.jpg' },
+            { url: 'images/sedotan/sedotan-2.jpg'},
+            { url: 'images/sedotan/sedotan-3.jpg'},
+            { url: 'images/sedotan/sedotan-4.jpg'},
+            { url: 'images/sedotan/sedotan-5.jpg' },
+            { url: 'images/sedotan/sedotan-6.jpg' }
+          ]
+        },
+        {
+          id: 'estafet-pipa',
+          title: 'Estafet Bola Pipa',
+          badge: 'Kelompok',
+          badgeColor: 'bg-gemura-gold/15 text-amber-800',
+          cover: 'images/pipa/pipa-1.jpg',
+          photos: [
+            { url: 'images/pipa/pipa-1.jpg' },
+            { url: 'images/pipa/pipa-2.jpg' },
+            { url: 'images/pipa/pipa-3.jpg' },
+            { url: 'images/pipa/pipa-4.jpg' },
+            { url: 'images/pipa/pipa-5.jpg' },
+            { url: 'images/pipa/pipa-6.jpg' }
+          ]
+        },
+        {
+          id: 'makan-kerupuk',
+          title: 'Makan Kerupuk',
+          badge: 'anak-anak',
+          badgeColor: 'bg-gemura-red/10 text-gemura-red',
+          cover: 'images/kerupuk/kerupuk-1.jpg',
+          photos: [
+            { url: 'images/kerupuk/kerupuk-1.jpg'}
+          ]
+        },
+        {
+          id: 'estafet-balon-sarung',
+          title: 'Estafet Balon Air Pakai Sarung',
+          badge: 'semua umur',
+          badgeColor: 'bg-gemura-purple/10 text-gemura-purple',
+          cover: 'images/balon/balon-1.jpg',
+          photos: [
+            { url: 'images/balon/balon-1.jpg'},
+            { url: 'images/balon/balon-2.jpg'},
+            { url: 'images/balon/balon-3.jpg'}
+          ]
+        }
+      ];
+
+      /* =====================================================================
+         DATA GALERI KLASIFIKASI (UNTUK MODAL DARI BENTO FRAME)
+         ===================================================================== */
+      const dataGaleri = [
+        { category: 'Upacara', url: 'images/upacara/upacara-1.jpeg' },
+        { category: 'Upacara', url: 'images/upacara/upacara-2.jpeg' },
+        { category: 'Upacara', url: 'images/upacara/upacara-3.jpeg' },
+        { category: 'Panitia', url: 'images/panitia/panitia-1.jpeg'},
+        { category: 'Panitia', url: 'images/panitia/panitia-2.jpeg'},
+        { category: 'Panitia', url: 'images/panitia/panitia-3.jpg'},
+        { category: 'Panitia', url: 'images/panitia/panitia-4.jpeg'},
+        { category: 'Panitia', url: 'images/panitia/panitia-5.jpg'},
+        { category: 'Panitia', url: 'images/panitia/panitia-6.jpg'}
+      ];
+
+      // --- 1. Render Kartu Lomba ---
+      const lombaGrid = document.getElementById('lomba-grid');
+      dataLomba.forEach(function (item, index) {
+        const article = document.createElement('article');
+        article.className = 'reveal group bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-gemura-purple/40 transition-all duration-300 cursor-pointer flex flex-col';
+        article.style.transitionDelay = (index * 70) + 'ms';
+        article.setAttribute('role', 'button');
+        article.setAttribute('tabindex', '0');
+        article.setAttribute('aria-label', 'Lihat detail foto ' + item.title);
+
+        article.innerHTML = `
+          <figure class="relative aspect-[16/10] overflow-hidden bg-slate-200">
+            <img src="${item.cover}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gemura-dark/65 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <span class="px-5 py-2.5 rounded-full bg-white text-gemura-purple text-sm font-bold shadow-lg border border-gemura-gold transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                Detail &rarr;
+              </span>
+            </div>
+          </figure>
+          <div class="p-5 flex items-start justify-between gap-3">
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${item.badgeColor} mb-2">${item.badge}</span>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-gemura-purple transition-colors leading-snug">${item.title}</h3>
+            </div>
+          </div>
+        `;
+
+        article.addEventListener('click', function () { openLombaModal(item); });
+        article.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLombaModal(item);
+          }
+        });
+        lombaGrid.appendChild(article);
+      });
+
+      // --- 2. Lightbox Zoom ---
+      const lightbox = document.getElementById('lightbox-modal');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxClose = document.getElementById('lightbox-close');
+
+      function openLightbox(url, caption) {
+        lightboxImg.src = url;
+        lightboxImg.alt = caption;
+        lightboxCaption.textContent = caption;
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+      }
+
+      function closeLightbox() {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+        lightboxImg.src = '';
+      }
+
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      // --- 3. Modal Detail Per Lomba ---
+      const lombaModal = document.getElementById('lomba-modal');
+      const lombaModalTitle = document.getElementById('lomba-modal-title');
+      const lombaModalBadge = document.getElementById('lomba-modal-badge');
+      const lombaModalGallery = document.getElementById('lomba-modal-gallery');
+      const lombaModalClose = document.getElementById('lomba-modal-close');
+
+      function openLombaModal(item) {
+        lombaModalTitle.textContent = item.title;
+        lombaModalBadge.textContent = item.badge + ' • Dokumentasi Lomba';
+        lombaModalGallery.innerHTML = '';
+
+        item.photos.forEach(function (photo) {
+          const fig = document.createElement('figure');
+          fig.className = 'group bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm cursor-zoom-in';
+          fig.innerHTML = `
+            <div class="aspect-[4/3] overflow-hidden bg-slate-200">
+              <img src="${photo.url}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            </div>
+          `;
+          fig.addEventListener('click', function () {
+            openLightbox(photo.url);
+          });
+          lombaModalGallery.appendChild(fig);
+        });
+
+        lombaModal.classList.remove('hidden');
+        lombaModal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+      }
+
+      function closeLombaModal() {
+        lombaModal.classList.add('hidden');
+        lombaModal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      lombaModalClose.addEventListener('click', closeLombaModal);
+      lombaModal.addEventListener('click', function (e) {
+        if (e.target === lombaModal) closeLombaModal();
+      });
+
+      // --- 4. Modal Galeri Klasifikasi (Bento Frame) ---
+      const bentoTrigger = document.getElementById('galeri-bento-trigger');
+      const galeriModal = document.getElementById('galeri-modal');
+      const galeriModalClose = document.getElementById('galeri-modal-close');
+      const galeriModalGrid = document.getElementById('galeri-modal-grid');
+      const filterTabs = document.querySelectorAll('.filter-tab');
+
+      function renderGaleriGrid(filter) {
+        galeriModalGrid.innerHTML = '';
+        const filtered = filter === 'Semua'
+          ? dataGaleri
+          : dataGaleri.filter(function (g) { return g.category === filter; });
+
+        filtered.forEach(function (item) {
+          const fig = document.createElement('figure');
+          fig.className = 'group bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm cursor-zoom-in';
+          fig.innerHTML = `
+            <div class="aspect-[4/3] overflow-hidden bg-slate-200 relative">
+              <img src="${item.url}" alt="${item.category}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              <span class="absolute top-2.5 left-2.5 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-gemura-dark/80 text-white backdrop-blur-sm">
+                ${item.category}
+              </span>
+            </div>
+            `;
+          fig.addEventListener('click', function () {
+            openLightbox(item.url);
+          });
+          galeriModalGrid.appendChild(fig);
+        });
+      }
+
+      function openGaleriModal() {
+        renderGaleriGrid('Semua');
+        galeriModal.classList.remove('hidden');
+        galeriModal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+      }
+
+      function closeGaleriModal() {
+        galeriModal.classList.add('hidden');
+        galeriModal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      bentoTrigger.addEventListener('click', openGaleriModal);
+      bentoTrigger.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openGaleriModal();
+        }
+      });
+      galeriModalClose.addEventListener('click', closeGaleriModal);
+      galeriModal.addEventListener('click', function (e) {
+        if (e.target === galeriModal) closeGaleriModal();
+      });
+
+      filterTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          filterTabs.forEach(function (t) {
+            t.classList.remove('bg-gemura-purple', 'text-white');
+            t.classList.add('bg-slate-100', 'text-slate-700');
+          });
+          tab.classList.add('bg-gemura-purple', 'text-white');
+          tab.classList.remove('bg-slate-100', 'text-slate-700');
+          renderGaleriGrid(tab.getAttribute('data-filter'));
+        });
+      });
+
+      // --- 5. Tutup Modal dengan Tombol ESC ---
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (!lightbox.classList.contains('hidden')) {
+            closeLightbox();
+          } else if (!lombaModal.classList.contains('hidden')) {
+            closeLombaModal();
+          } else if (!galeriModal.classList.contains('hidden')) {
+            closeGaleriModal();
+          }
+        }
+      });
+
+      // --- 6. Menu Mobile & Shadow Header ---
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('icon-open');
+      const iconClose = document.getElementById('icon-close');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+
+      function toggleMobileMenu() {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        iconOpen.classList.toggle('hidden', isHidden);
+        iconClose.classList.toggle('hidden', !isHidden);
+        menuBtn.setAttribute('aria-expanded', String(isHidden));
+      }
+
+      menuBtn.addEventListener('click', toggleMobileMenu);
+      mobileLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+        });
+      });
+
+      const header = document.getElementById('main-header');
+      window.addEventListener('scroll', function () {
+        header.classList.toggle('shadow-sm', window.scrollY > 10);
+      });
+
+      // --- 7. Custom Smooth Scroll Engine (JavaScript requestAnimationFrame + easeInOutCubic) ---
+      let activeScrollAnimationId = null;
+
+      function cancelSmoothScroll() {
+        if (activeScrollAnimationId !== null) {
+          cancelAnimationFrame(activeScrollAnimationId);
+          activeScrollAnimationId = null;
+        }
+      }
+
+      // Batalkan animasi otomatis jika pengguna menggulir manual agar tidak bentrok
+      window.addEventListener('wheel', cancelSmoothScroll, { passive: true });
+      window.addEventListener('touchmove', cancelSmoothScroll, { passive: true });
+
+      // Fungsi easing halus (easeInOutCubic)
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      /**
+       * Menggulir halaman secara halus ke posisi Y tertentu menggunakan requestAnimationFrame
+       * tanpa bergantung pada CSS scroll-behavior atau behavior: 'smooth' bawaan browser.
+       */
+      function smoothScrollTo(targetY, duration = 850, onComplete) {
+        cancelSmoothScroll();
+
+        const startY = window.pageYOffset;
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const clampedTargetY = Math.min(Math.max(0, targetY), maxScroll);
+        const distance = clampedTargetY - startY;
+
+        if (Math.abs(distance) < 1) {
+          window.scrollTo(0, clampedTargetY);
+          if (typeof onComplete === 'function') onComplete();
+          return;
+        }
+
+        let startTime = null;
+
+        function step(currentTime) {
+          if (startTime === null) startTime = currentTime;
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = easeInOutCubic(progress);
+
+          window.scrollTo(0, startY + distance * eased);
+
+          if (progress < 1) {
+            activeScrollAnimationId = requestAnimationFrame(step);
+          } else {
+            activeScrollAnimationId = null;
+            if (typeof onComplete === 'function') onComplete();
+          }
+        }
+
+        activeScrollAnimationId = requestAnimationFrame(step);
+      }
+
+      // Pasang smooth scroll JS pada semua link anchor (navbar, mobile, logo, hero CTA, footer)
+      const anchorLinks = document.querySelectorAll('a[href^="#"]');
+      anchorLinks.forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          const targetId = this.getAttribute('href');
+          if (!targetId || targetId === '#') return;
+
+          const targetEl = document.querySelector(targetId);
+          if (!targetEl && targetId !== '#top') return;
+
+          e.preventDefault();
+
+          const headerOffset = header ? header.offsetHeight : 80;
+          const targetPosition = (targetId === '#beranda' || targetId === '#top')
+            ? 0
+            : targetEl.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+
+          // Pastikan elemen reveal di dalam section tujuan langsung terlihat mulus
+          if (targetEl) {
+            const revealsInTarget = targetEl.querySelectorAll('.reveal');
+            revealsInTarget.forEach(function (el) {
+              el.classList.add('is-visible');
+            });
+          }
+
+          smoothScrollTo(targetPosition, 850, function () {
+            if (typeof updateActiveNav === 'function') {
+              updateActiveNav();
+            }
+          });
+        });
+      });
+
+      // --- 8. IntersectionObserver untuk Animasi Reveal & Scroll-Spy Navbar ---
+      const revealElements = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        revealElements.forEach(function (el) {
+          revealObserver.observe(el);
+        });
+      } else {
+        revealElements.forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      }
+
+      // Scroll-spy aktif pada navbar desktop
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sections = ['beranda', 'tentang', 'lomba', 'galeri'].map(function (id) {
+        return document.getElementById(id);
+      }).filter(Boolean);
+
+      function updateActiveNav() {
+        const scrollPos = window.scrollY + (header ? header.offsetHeight : 80) + 120;
+        let currentId = 'beranda';
+
+        sections.forEach(function (section) {
+          if (section.offsetTop <= scrollPos) {
+            currentId = section.id;
+          }
+        });
+
+        navLinks.forEach(function (link) {
+          const isMatch = link.getAttribute('href') === '#' + currentId;
+          link.classList.toggle('active', isMatch);
+        });
+      }
+
+      window.addEventListener('scroll', updateActiveNav, { passive: true });
+      updateActiveNav();
+    })();
+  </script>
+</body>
+</html>
